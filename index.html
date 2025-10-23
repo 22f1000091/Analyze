@@ -1,0 +1,479 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Dev Expert Solution</title>
+    <style>
+        :root {
+            --bg-color: #1e1e1e;
+            --text-color: #d4d4d4;
+            --primary-color: #007acc;
+            --header-bg: #252526;
+            --tab-bg: #2d2d2d;
+            --tab-active-bg: #1e1e1e;
+            --tab-border: #3f3f46;
+            --pre-bg: #1e1e1e;
+            --line-number-color: #858585;
+            --code-keyword: #569cd6;
+            --code-string: #ce9178;
+            --code-comment: #6a9955;
+            --code-number: #b5cea8;
+            --code-function: #dcdcaa;
+            --yaml-key: #9cdcfe;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: var(--header-bg);
+            padding: 20px;
+            border-bottom: 1px solid var(--tab-border);
+            border-radius: 8px 8px 0 0;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8em;
+            color: var(--primary-color);
+        }
+        
+        header p {
+            margin: 5px 0 0;
+            color: #a0a0a0;
+        }
+
+        .tabs {
+            display: flex;
+            background-color: var(--tab-bg);
+            border-bottom: 1px solid var(--tab-border);
+        }
+
+        .tab-button {
+            background-color: var(--tab-bg);
+            color: var(--text-color);
+            border: none;
+            padding: 12px 18px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.2s;
+            border-right: 1px solid var(--tab-border);
+        }
+
+        .tab-button:hover {
+            background-color: #383838;
+        }
+
+        .tab-button.active {
+            background-color: var(--tab-active-bg);
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            margin-bottom: -1px;
+        }
+
+        .content {
+            background-color: var(--pre-bg);
+            border: 1px solid var(--tab-border);
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            overflow: hidden;
+        }
+        
+        .tab-pane {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        pre {
+            margin: 0;
+            padding: 15px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            counter-reset: line;
+            overflow-x: auto;
+        }
+
+        code {
+            font-family: "Fira Code", "Courier New", monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+            display: block;
+        }
+
+        .line {
+            display: block;
+            position: relative;
+            padding-left: 45px;
+        }
+        
+        .line::before {
+            counter-increment: line;
+            content: counter(line);
+            position: absolute;
+            left: 0;
+            width: 30px;
+            text-align: right;
+            color: var(--line-number-color);
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        
+        /* Markdown Pane Styling */
+        .markdown-pane {
+            padding: 20px 30px;
+        }
+        .markdown-pane h1, .markdown-pane h2, .markdown-pane h3 {
+            color: var(--primary-color);
+            border-bottom: 1px solid var(--tab-border);
+            padding-bottom: 5px;
+        }
+        .markdown-pane a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .markdown-pane a:hover {
+            text-decoration: underline;
+        }
+        .markdown-pane code {
+           background-color: var(--tab-bg);
+           padding: 2px 5px;
+           border-radius: 4px;
+           font-size: 0.85em;
+           display: inline-block;
+        }
+        .markdown-pane pre code {
+            display: block;
+            padding: 10px;
+        }
+
+        /* Syntax Highlighting */
+        .comment { color: var(--code-comment); }
+        .keyword { color: var(--code-keyword); }
+        .string { color: var(--code-string); }
+        .number { color: var(--code-number); }
+        .function { color: var(--code-function); }
+        .class-name { color: #4ec9b0; }
+        .key { color: var(--yaml-key); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Project Delivery: Data Pipeline with CI/CD</h1>
+            <p>A complete, single-file HTML app showcasing the solution as per the brief.</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab(event, 'readme')">README.md</button>
+            <button class="tab-button" onclick="openTab(event, 'execute')">execute.py</button>
+            <button class="tab-button" onclick="openTab(event, 'data')">data.csv</button>
+            <button class="tab-button" onclick="openTab(event, 'requirements')">requirements.txt</button>
+            <button class="tab-button" onclick="openTab(event, 'ci')">.github/workflows/ci.yml</button>
+            <button class="tab-button" onclick="openTab(event, 'gitignore')">.gitignore</button>
+        </div>
+
+        <div class="content">
+            <div id="readme" class="tab-pane active markdown-pane">
+<h2>Python Data Processing with GitHub Actions</h2>
+<p>This repository demonstrates a complete CI/CD pipeline for a Python data processing script using GitHub Actions.</p>
+<h3>Project Overview</h3>
+<p>The goal is to analyze sales data from <code>data.csv</code>, generate a summary JSON file (<code>result.json</code>), and publish this artifact using GitHub Pages.</p>
+<p>The process includes:</p>
+<ol>
+<li><strong>Data Ingestion</strong>: Reading data from a CSV file (converted from the original <code>data.xlsx</code>).</li>
+<li><strong>Data Transformation</strong>: Calculating revenue and other metrics using Pandas. The script fixes a critical bug and is refactored for clarity and performance.</li>
+<li><strong>CI Pipeline</strong>: A GitHub Actions workflow that automates linting, execution, and deployment.</li>
+<li><strong>Deployment</strong>: Publishing the generated <code>result.json</code> to GitHub Pages.</li>
+</ol>
+<h3>File Structure</h3>
+<ul>
+<li><code>execute.py</code>: The main Python script for data processing.</li>
+<li><code>data.csv</code>: The input data file.</li>
+<li><code>requirements.txt</code>: Python dependencies for the project.</li>
+<li><code>.github/workflows/ci.yml</code>: The GitHub Actions workflow definition.</li>
+<li><code>.gitignore</code>: Specifies files to be ignored by Git.</li>
+</ul>
+<h3>Setup & Running Locally</h3>
+<ol>
+<li>
+<strong>Clone the repository:</strong><br>
+<pre><code>git clone &lt;repository-url&gt;
+cd &lt;repository-name&gt;</code></pre>
+</li>
+<li>
+<strong>Create and activate a virtual environment:</strong><br>
+<pre><code>python -m venv .venv
+source .venv/bin/activate  # On Windows, use `.venv\Scripts\activate`</code></pre>
+</li>
+<li>
+<strong>Install dependencies:</strong><br>
+<pre><code>pip install -r requirements.txt</code></pre>
+</li>
+<li>
+<strong>Run the script:</strong><br>
+<pre><code>python execute.py &gt; result.json</code></pre>
+This will generate <code>result.json</code> in the root directory.
+</li>
+</ol>
+<h3>CI/CD Pipeline (<code>.github/workflows/ci.yml</code>)</h3>
+<p>The pipeline is triggered on every <code>push</code> to the <code>main</code> branch. It performs the following steps:</p>
+<ol>
+<li><strong>Checkout Code</strong>: Checks out the repository files.</li>
+<li><strong>Set up Python</strong>: Configures a Python 3.11 environment.</li>
+<li><strong>Install Dependencies</strong>: Installs packages from <code>requirements.txt</code>.</li>
+<li><strong>Lint</strong>: Runs <code>ruff</code> to check for code quality issues.</li>
+<li><strong>Run Script</strong>: Executes <code>execute.py</code> and saves the output to <code>result.json</code>.</li>
+<li><strong>Deploy</strong>: Publishes <code>result.json</code> to GitHub Pages.</li>
+</ol>
+<h4>GitHub Pages Configuration</h4>
+<p>For the deployment to work, you need to configure GitHub Pages in your repository settings:</p>
+<ul>
+<li>Go to <code>Settings</code> &gt; <code>Pages</code>.</li>
+<li>Under <code>Build and deployment</code>, set the <code>Source</code> to <strong>GitHub Actions</strong>.</li>
+</ul>
+<p>The final artifact will be available at <code>https://&lt;your-username&gt;.github.io/&lt;your-repo-name&gt;/result.json</code>.</p>
+            </div>
+            
+            <div id="execute" class="tab-pane">
+<pre><code><span class="line"><span class="keyword">import</span> json</span>
+<span class="line"><span class="keyword">import</span> pandas <span class="keyword">as</span> pd</span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span class="keyword">def</span> <span class="function">main</span>():</span>
+<span class="line">    <span class="comment"># Read the data from CSV (converted from data.xlsx)</span></span>
+<span class="line">    df = pd.read_csv(<span class="string">"data.csv"</span>)</span>
+<span class="line"></span>
+<span class="line">    <span class="comment"># Compute revenue</span></span>
+<span class="line">    df[<span class="string">"revenue"</span>] = df[<span class="string">"units"</span>] * df[<span class="string">"price"</span>]</span>
+<span class="line"></span>
+<span class="line">    <span class="comment"># row_count</span></span>
+<span class="line">    row_count = <span class="function">len</span>(df)</span>
+<span class="line"></span>
+<span class="line">    <span class="comment"># regions: count of distinct regions</span></span>
+<span class="line">    regions_count = df[<span class="string">"region"</span>].nunique()</span>
+<span class="line"></span>
+<span class="line">    <span class="comment"># top_n_products_by_revenue (n=3)</span></span>
+<span class="line">    n = <span class="number">3</span></span>
+<span class="line">    top_products = (</span>
+<span class="line">        df.groupby(<span class="string">"product"</span>)[<span class="string">"revenue"</span>]</span>
+<span class="line">        .sum()</span>
+<span class="line">        .sort_values(ascending=<span class="keyword">False</span>)</span>
+<span class="line">        .head(n)</span>
+<span class="line">        .reset_index()</span>
+<span class="line">    )</span>
+<span class="line">    top_products_list = [</span>
+<span class="line">        {<span class="string">"product"</span>: row[<span class="string">"product"</span>], <span class="string">"revenue"</span>: <span class="function">float</span>(row[<span class="string">"revenue"</span>])}</span>
+<span class="line">        <span class="keyword">for</span> _, row <span class="keyword">in</span> top_products.iterrows()</span>
+<span class="line">    ]</span>
+<span class="line"></span>
+<span class="line">    <span class="comment"># rolling_7d_revenue_by_region: last value of 7-day moving average</span></span>
+<span class="line">    df[<span class="string">"date"</span>] = pd.to_datetime(df[<span class="string">"date"</span>])</span>
+<span class="line">    daily_rev = (</span>
+<span class="line">        df.groupby([<span class="string">"region"</span>, <span class="string">"date"</span>])[<span class="string">"revenue"</span>]  <span class="comment"># &lt;-- FIX: Corrected "revenew" typo</span></span>
+<span class="line">        .sum()</span>
+<span class="line">        .reset_index()</span>
+<span class="line">    )</span>
+<span class="line"></span>
+<span class="line">    <span class="comment"># Refactored for performance and clarity using modern Pandas</span></span>
+<span class="line">    daily_rev_indexed = daily_rev.set_index(<span class="string">'date'</span>)</span>
+<span class="line">    rolling_rev = daily_rev_indexed.groupby(<span class="string">'region'</span>)[<span class="string">'revenue'</span>].rolling(<span class="string">'7D'</span>).mean()</span>
+<span class="line">    last_rolling_series = rolling_rev.groupby(<span class="string">'region'</span>).last()</span>
+<span class="line"></span>
+<span class="line">    rolling_summary = {</span>
+<span class="line">        region: <span class="function">round</span>(value, <span class="number">2</span>) <span class="keyword">for</span> region, value <span class="keyword">in</span> last_rolling_series.to_dict().items()</span>
+<span class="line">    }</span>
+<span class="line"></span>
+<span class="line">    result = {</span>
+<span class="line">        <span class="string">"row_count"</span>: <span class="function">int</span>(row_count),</span>
+<span class="line">        <span class="string">"regions_count"</span>: <span class="function">int</span>(regions_count), <span class="comment"># &lt;-- FIX: Renamed key for clarity</span></span>
+<span class="line">        <span class="string">"top_n_products_by_revenue"</span>: top_products_list,</span>
+<span class="line">        <span class="string">"rolling_7d_revenue_by_region"</span>: rolling_summary,</span>
+<span class="line">    }</span>
+<span class="line"></span>
+<span class="line">    print(json.dumps(result, indent=<span class="number">2</span>))</span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span class="keyword">if</span> __name__ == <span class="string">"__main__"</span>:</span>
+<span class="line">    main()</span>
+</code></pre>
+            </div>
+            
+            <div id="data" class="tab-pane">
+<pre><code><span class="line">date,region,product,units,price</span>
+<span class="line">2023-10-01,North,Widget A,10,15.50</span>
+<span class="line">2023-10-02,North,Widget A,12,15.50</span>
+<span class="line">2023-10-03,North,Gadget C,5,99.99</span>
+<span class="line">2023-10-04,North,Widget A,8,16.00</span>
+<span class="line">2023-10-05,North,Widget B,20,25.00</span>
+<span class="line">2023-10-06,North,Widget B,18,25.00</span>
+<span class="line">2023-10-07,North,Gadget C,7,99.99</span>
+<span class="line">2023-10-08,North,Widget A,15,16.00</span>
+<span class="line">2023-10-09,North,Widget A,11,16.00</span>
+<span class="line">2023-10-10,North,Widget B,22,24.50</span>
+<span class="line">2023-10-01,South,Widget B,5,22.00</span>
+<span class="line">2023-10-02,South,Widget A,8,18.00</span>
+<span class="line">2023-10-03,South,Widget B,7,22.00</span>
+<span class="line">2023-10-04,South,Gadget C,3,105.00</span>
+<span class="line">2023-10-05,South,Widget A,9,18.00</span>
+<span class="line">2023-10-06,South,Gadget C,4,105.00</span>
+<span class="line">2023-10-07,South,Widget B,10,21.50</span>
+<span class="line">2023-10-08,South,Widget B,11,21.50</span>
+<span class="line">2023-10-09,South,Widget A,10,18.50</span>
+<span class="line">2023-10-10,South,Gadget C,5,104.00</span>
+<span class="line">2023-10-01,East,Gadget C,12,95.00</span>
+<span class="line">2023-10-02,East,Gadget C,15,95.00</span>
+<span class="line">2023-10-03,East,Widget A,30,14.00</span>
+<span class="line">2023-10-04,East,Widget B,25,23.00</span>
+<span class="line">2023-10-05,East,Widget B,28,23.00</span>
+<span class="line">2023-10-06,East,Widget A,35,14.00</span>
+<span class="line">2023-10-07,East,Gadget C,18,94.50</span>
+<span class="line">2023-10-08,East,Gadget C,20,94.50</span>
+<span class="line">2023-10-09,East,Widget A,32,14.50</span>
+<span class="line">2023-10-10,East,Widget B,22,23.50</span>
+</code></pre>
+            </div>
+
+            <div id="requirements" class="tab-pane">
+<pre><code><span class="line"><span class="comment"># Required for data processing and CI linting</span></span>
+<span class="line">pandas==2.3</span>
+<span class="line">ruff</span>
+</code></pre>
+            </div>
+
+            <div id="ci" class="tab-pane">
+<pre><code><span class="line"><span class="key">name:</span> <span class="string">Python CI and Deploy</span></span>
+<span class="line"></span>
+<span class="line"><span class="key">on:</span></span>
+<span class="line">  <span class="key">push:</span></span>
+<span class="line">    <span class="key">branches:</span></span>
+<span class="line">      - <span class="string">main</span></span>
+<span class="line"></span>
+<span class="line"><span class="comment"># Permissions needed for GitHub Pages deployment</span></span>
+<span class="line"><span class="key">permissions:</span></span>
+<span class="line">  <span class="key">contents:</span> <span class="string">read</span></span>
+<span class="line">  <span class="key">pages:</span> <span class="string">write</span></span>
+<span class="line">  <span class="key">id-token:</span> <span class="string">write</span></span>
+<span class="line"></span>
+<span class="line"><span class="key">jobs:</span></span>
+<span class="line">  <span class="key">build-and-deploy:</span></span>
+<span class="line">    <span class="key">runs-on:</span> <span class="string">ubuntu-latest</span></span>
+<span class="line">    <span class="key">environment:</span></span>
+<span class="line">      <span class="key">name:</span> <span class="string">github-pages</span></span>
+<span class="line">      <span class="key">url:</span> <span class="string">${{ steps.deployment.outputs.page_url }}</span></span>
+<span class="line"></span>
+<span class="line">    <span class="key">steps:</span></span>
+<span class="line">      - <span class="key">name:</span> <span class="string">Checkout repository</span></span>
+<span class="line">        <span class="key">uses:</span> <span class="string">actions/checkout@v4</span></span>
+<span class="line"></span>
+<span class="line">      - <span class="key">name:</span> <span class="string">Set up Python 3.11</span></span>
+<span class="line">        <span class="key">uses:</span> <span class="string">actions/setup-python@v5</span></span>
+<span class="line">        <span class="key">with:</span></span>
+<span class="line">          <span class="key">python-version:</span> <span class="string">'3.11'</span></span>
+<span class="line">          <span class="key">cache:</span> <span class="string">'pip'</span></span>
+<span class="line"></span>
+<span class="line">      - <span class="key">name:</span> <span class="string">Install dependencies</span></span>
+<span class="line">        <span class="key">run:</span> |</span>
+<span class="line">          <span class="string">python -m pip install --upgrade pip</span></span>
+<span class="line">          <span class="string">pip install -r requirements.txt</span></span>
+<span class="line"></span>
+<span class="line">      - <span class="key">name:</span> <span class="string">Lint with ruff</span></span>
+<span class="line">        <span class="comment"># Show results in CI log and add annotations</span></span>
+<span class="line">        <span class="key">run:</span> <span class="string">ruff check . --output-format=github</span></span>
+<span class="line"></span>
+<span class="line">      - <span class="key">name:</span> <span class="string">Run data processing script</span></span>
+<span class="line">        <span class="key">run:</span> <span class="string">python execute.py > result.json</span></span>
+<span class="line"></span>
+<span class="line">      - <span class="key">name:</span> <span class="string">Verify result.json content</span></span>
+<span class="line">        <span class="key">run:</span> |</span>
+<span class="line">          <span class="string">echo "--- Verifying result.json ---"</span></span>
+<span class="line">          <span class="string">cat result.json</span></span>
+<span class="line">          <span class="string">echo "---------------------------"</span></span>
+<span class="line"></span>
+<span class="line">      - <span class="key">name:</span> <span class="string">Setup Pages</span></span>
+<span class="line">        <span class="key">uses:</span> <span class="string">actions/configure-pages@v4</span></span>
+<span class="line"></span>
+<span class="line">      - <span class="key">name:</span> <span class="string">Upload artifact for Pages</span></span>
+<span class="line">        <span class="key">uses:</span> <span class="string">actions/upload-pages-artifact@v3</span></span>
+<span class="line">        <span class="key">with:</span></span>
+<span class="line">          <span class="comment"># Upload only the result.json file to the root of the Pages site</span></span>
+<span class="line">          <span class="key">path:</span> <span class="string">result.json</span></span>
+<span class="line"></span>
+<span class="line">      - <span class="key">name:</span> <span class="string">Deploy to GitHub Pages</span></span>
+<span class="line">        <span class="key">id:</span> <span class="string">deployment</span></span>
+<span class="line">        <span class="key">uses:</span> <span class="string">actions/deploy-pages@v4</span></span>
+</code></pre>
+            </div>
+            <div id="gitignore" class="tab-pane">
+<pre><code><span class="line"><span class="comment"># Generated artifacts</span></span>
+<span class="line">result.json</span>
+<span class="line"></span>
+<span class="line"><span class="comment"># Python cache and compiled files</span></span>
+<span class="line">__pycache__/</span>
+<span class="line">*.pyc</span>
+<span class="line">*.pyo</span>
+<span class="line">*.pyd</span>
+<span class="line"></span>
+<span class="line"><span class="comment"># Virtual environments</span></span>
+<span class="line">.venv/</span>
+<span class="line">venv/</span>
+<span class="line">env/</span>
+<span class="line"></span>
+<span class="line"><span class="comment"># IDE and editor folders</span></span>
+<span class="line">.vscode/</span>
+<span class="line">.idea/</span>
+<span class="line"></span>
+<span class="line"><span class="comment"># OS-specific files</span></span>
+<span class="line">.DS_Store</span>
+</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            const tabPanes = document.getElementsByClassName("tab-pane");
+            for (let i = 0; i < tabPanes.length; i++) {
+                tabPanes[i].style.display = "none";
+                tabPanes[i].classList.remove("active");
+            }
+
+            const tabButtons = document.getElementsByClassName("tab-button");
+            for (let i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove("active");
+            }
+
+            document.getElementById(tabName).style.display = "block";
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        // Set the default active tab on page load
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelector(".tab-button").click();
+        });
+    </script>
+</body>
+</html>
+```
